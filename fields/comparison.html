@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fields or pixels? · PASTIS-R radar</title>
+<style>
+:root{--paper:#f5f3ed;--ink:#112f35;--sub:#425c60;--warm:#a2381e;--blue:#215089;--green:#046954}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:34px 4vw}h1,h2,p{margin:0 0 .75rem}
+h1{font:normal clamp(2rem,5vw,3.6rem)/1.06 Georgia,serif;letter-spacing:-.035em;max-width:760px}
+h2{font-size:1.06rem}p{max-width:820px}.kicker{letter-spacing:.13em;text-transform:uppercase;font-weight:750;font-size:.78rem;color:var(--green)}
+.controls, .cards{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0}
+label{display:block;font-weight:650;font-size:.86rem}select,input{width:100%;min-height:38px;display:block;margin-top:.4rem;accent-color:var(--green)}
+select{color:var(--ink);background:white;border:1px solid #93a5a4;border-radius:5px;font-size:1rem;padding:.35rem}
+.range{grid-column:3}.range span{float:right;font-weight:550}.cards{background:#fff;padding:15px 18px;border-radius:7px}
+.metric{font-variant-numeric:tabular-nums}.metric strong{font-size:clamp(1.5rem,3vw,2rem);display:block;line-height:1.25}
+small,.note{font-size:.86rem;color:var(--sub)}.chart{background:white;border-radius:7px;padding:15px 16px 8px}
+svg{display:block;width:100%;height:auto;overflow:visible}.key{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.84rem;font-weight:600}
+.orig{color:var(--blue)}.full{color:var(--green)}.neg{color:var(--warm)}
+.foot{margin-top:1.3rem;border-top:1px solid #adbcba;padding-top:1.1rem}
+a{color:var(--blue)}output{font-weight:700}
+@media(max-width:720px){.controls{grid-template-columns:1fr 1fr}.range{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:1/-1}.chart{padding:12px 7px}main{padding:24px 3.5vw}}
+</style>
+<main>
+<p class="kicker">Two geographic pairs · Sentinel-1 radar</p>
+<h1>Does a smaller local region widen the error gap?</h1>
+<p>Each test field stays outside the training library. Move from a whole tile to one patch as the local region. At each boundary the gap is outside error minus local error. A positive change means that the local advantage grows.</p>
+<div class="controls">
+<label>Geographic pair<select id="pair"><option value="hold" selected>Check pair</option><option value="main">Date-matched pair</option></select></label>
+<label>Donor fields per class<select id="k"><option value="2" selected>Two · four pixels total</option><option value="1">One · two pixels total</option></select></label>
+<label class="range"><span><output id="part">100%</output></span>Pixel share of scoring
+<input type="range" min="0" max="100" value="100" step="1" id="mix"><small>0% gives equal weight to fields</small></label>
+</div>
+<section class="cards" aria-live="polite">
+<div class="metric orig">Original eight candidates<strong id="mainValue"></strong><small id="gaps"></small></div>
+<div class="metric">Negative changes<strong id="negative"></strong><small>Additional candidate lists</small></div>
+<div class="metric full">All pixels eligible<strong id="uniform"></strong><small>Uniform draw, numeric bounds</small></div>
+</section>
+<section class="chart">
+<h2>Change in the gap, in percentage points</h2>
+<div class="key"><span class="orig">━━ Original eight</span><span class="full">┄┄ All eligible</span><span>● Alternative eights</span><span class="neg">● Negative</span></div>
+<svg role="img" id="plot" viewBox="0 0 810 319" aria-label="Gap changes for 64 additional candidate lists"></svg>
+<p class="note" id="caption"></p></section>
+<p class="foot"><strong>Move the slider</strong> to mix the expected score of a uniformly selected field with the expected score of a uniformly selected pixel. In both cases every eligible test pixel is scored. The only change is the weight it receives.</p>
+<p class="note" id="center"></p>
+<p class="note">Each dot is a fixed set of eight eligible donor pixels per field. Within each set, exact counts average over the allowed libraries. The 64 additional sets were chosen after the original analysis. They share the same targets. Their spread does not quantify variation across regions. The dashed line is the midpoint of a numerical interval.</p>
+<p class="note"><a href="FINDINGS.md">Findings</a> · <a href="METHODS.md">Methods</a> · <a href="SOURCES.md">Data credit</a> · Ran Baixin with OpenAI Codex · CC BY 4.0</p>
+<noscript>The controls require local JavaScript. See the linked findings for the values.</noscript></main>
+<script>
+"use strict";
+const records = {"hold1":{"parcel":{"bounds":[1.4496126615,1.4566965025],"center":[2.1098288682],"lists":[1.5209657089,1.4614294364,1.0919570453,1.5574908265,1.6177088481,1.1437094043,1.4244541366,1.4915518094,1.4839134228,1.4025379236,1.6323679452,1.4418106146,1.1463821886,1.1663196291,0.8059006402,1.1138171236,1.1251293725,1.693902287,1.5589746794,1.6781877261,2.185836238,1.6616341978,1.5042356537,1.3007195684,1.2079184177,1.1564536508,1.3466833123,1.3177855415,1.6803625566,1.1845782978,0.7610593482,1.5693600112,1.3427132602,1.5633463998,1.190597117,1.7627611223,1.1720130801,1.2636794315,1.5564403662,1.2348905496,1.6110608725,1.1420319077,1.125084552,1.7095041281,1.1447434491,1.4441079158,1.4029357856,1.7244598594,1.2093799355,1.7583756332,1.6037402986,1.3983369993,1.6373176544,1.528280504,1.3515593956,1.3709211117,1.5279803237,1.6329031577,1.0577501828,1.8172954602,1.479524685,1.420332343,1.3054861542,1.324794528],"original":[1.4680780206,2.8140837437,1.3460057231]},"pixel":{"bounds":[0.7757660166,0.783080739],"center":[3.0279327843],"lists":[1.172000171,0.3519345606,0.4467010013,0.9910747033,0.5792745276,0.2368206646,1.7640917316,0.475649685,0.4238202535,0.9186683398,0.9173846787,0.8064553124,1.2982339766,1.0634263899,0.629091725,0.9159765827,0.2671117501,1.6422670802,0.7475528641,1.5328172238,1.3999714394,0.9339664115,1.0466692139,0.4819872239,0.8292971805,0.0033839836,0.8317263264,0.7593834402,0.7306825422,0.5143984071,-0.199787642,1.3801301303,1.577073456,-0.3668161389,0.1060471593,0.3305906636,-0.5922855819,0.7907526075,0.1261367225,-0.0210140725,0.3258076217,0.5586924176,-0.5019267661,0.3863679001,1.0724050044,-0.523229849,0.6549206097,0.8963027086,0.7356804917,0.5943531376,1.145444166,-0.0584353134,2.0868978377,0.8911105865,0.9612830192,0.5303234517,1.6293824347,0.5660098789,1.4651777557,0.9108631836,1.2217666816,0.6033757154,1.0279979857,0.9402795156],"original":[2.7698564281,2.5876005398,-0.1822558883]}},"hold2":{"parcel":{"bounds":[1.5660783089,1.5802459909],"center":[2.8276048698],"lists":[1.427017441,1.7770483159,1.3910353936,1.8859196355,1.8520265811,1.1810776802,1.4667359622,1.9077912811,1.8184559118,1.6772521911,1.5630283931,1.5557035869,1.3333660227,0.9965179807,0.8674297619,0.8830395024,1.4058721955,1.7967541489,1.6720206413,1.8617316307,2.2121526612,1.4943032308,1.4944112706,1.4091184935,1.4727645806,1.0203119201,1.6031305251,1.5580587671,1.9136887434,1.3673631328,0.7137291365,2.1415406757,1.3400778116,1.5298006704,1.0299303477,1.6844466123,1.5661011361,1.5440047331,1.8099392581,1.3230145082,1.935250682,0.9484561248,1.1870093277,2.0837839435,1.1483576419,1.6464030773,1.6727405675,1.860192377,1.0896417886,2.0495084101,1.8404851779,1.1787482688,1.8124183928,1.5103584088,1.3677437756,1.2230316863,1.4800640049,1.9184919352,1.3332934418,1.8261214163,1.7627915899,1.3825561679,1.3287938373,1.3956609311],"original":[1.7273310795,3.2511562187,1.5238251392]},"pixel":{"bounds":[0.5967828078,0.6114122526],"center":[3.0625983735],"lists":[0.6969005039,0.1803869139,0.5333548656,1.1029928322,0.1891869664,-0.1677563686,1.458117272,0.142733782,0.4319007321,1.2761917291,0.2221819203,0.6538213562,0.9441569133,0.5760192046,0.1886378795,0.2753704944,0.1152721961,1.5254588092,0.7234823161,1.6552598151,0.7826399272,0.2019315289,1.1178382409,0.1022113092,0.9711266483,-0.8218672542,1.0370583549,0.6537464055,0.4178905217,0.5657478394,-0.2196094102,1.5215563076,1.3856202884,-0.7463763231,-0.469794558,-0.5372182139,-0.8123271593,0.5652349424,-0.2392566959,0.0502570003,0.5609940863,0.1181533861,-0.8088461328,0.4323941923,1.0307150411,-0.446899688,0.5598855124,1.1375660881,0.3428781323,0.4838828148,1.18044564,-0.4853030685,1.6536607228,0.552548604,0.3819088782,0.1627451982,1.2006581189,0.9370332283,1.7013688701,0.5788579662,1.4063685077,0.2204249219,0.9011994704,0.907905996],"original":[3.2683324211,2.601819461,-0.6665129601]}},"main1":{"parcel":{"bounds":[1.4675756484,1.4727845402],"center":[1.9224183907],"lists":[2.2089101098,1.3069263715,1.6768868106,1.2827846708,1.5991577975,1.8134699784,1.3368205816,1.6168283702,1.8112912995,1.5438647683,1.7113292644,1.3892775135,1.8867878304,1.6036107559,1.4446874738,1.7886707302,1.426682101,1.280707264,0.900106051,1.2271940237,1.4814686056,1.1477181181,1.6043805107,1.3546192622,1.1935574453,1.493211091,1.2497142875,1.7273387585,0.9157787752,1.1874817602,1.7858406979,1.3433173448,1.6953607593,1.4141183676,1.2092530744,1.3202043561,1.5271847281,1.4209763894,1.2647577225,1.3238104788,2.1280267663,1.0332225251,1.8865508946,1.2945245807,1.6428381397,1.9213314604,1.0444379882,1.7427026472,0.8857866404,2.0311168776,1.4757087963,1.6416946163,0.7836006829,1.4611212128,1.7534794549,1.6546199578,1.3957530976,1.3294379113,1.2978183597,1.7208024457,1.2654360553,1.5225605137,1.6162733938,1.9994035607],"original":[0.8703513531,2.3096776683,1.4393263152]},"pixel":{"bounds":[3.3156739777,3.3209867411],"center":[5.8126764767],"lists":[4.5482812478,2.4444338909,3.2340662655,2.7455907292,2.8811556607,2.7894208975,2.8029339159,3.5619443557,3.6277972211,2.8823991323,3.5105088595,2.6448494489,3.5033588077,3.3174882146,3.8435880772,4.6122494894,3.3460622247,3.5541202529,2.891381661,1.9154170145,3.0924126742,3.2440214673,3.7668992288,3.2958250622,2.324978697,3.2074592661,3.5641550407,3.5987123796,2.5755217291,2.9486689946,3.9377853071,3.5491473614,3.5499028477,2.9991454623,3.1893448476,2.8727058628,3.4824891229,2.8632634973,2.1566973228,3.0148132267,4.028176737,2.7837312685,3.9742315771,3.888861704,3.150083655,3.3333347214,2.1107629048,2.9740440094,2.6783414314,3.7482503421,2.7129601794,3.9921610382,2.7940137691,3.0775666531,3.9333755236,4.1820742735,2.8009786998,3.8957006066,2.191572247,4.142811358,2.900743125,2.7589722455,3.5231538963,4.0969897476],"original":[1.3654911937,4.4469541594,3.0814629656]}},"main2":{"parcel":{"bounds":[1.4968225859,1.5072403693],"center":[1.4255503551],"lists":[2.4600733908,1.4498917714,1.59852713,1.3085417934,1.6020895008,1.7277672934,1.1150520723,1.6808333973,1.6779054993,1.6374363766,1.7858606719,1.2684172941,2.0518282966,1.7605334023,1.5640011057,2.083095552,1.4053922854,1.3179817071,0.7917946548,1.2279411345,1.9769379312,1.0802150746,1.8087893039,1.417062994,1.024039285,1.6811689974,1.51050316,1.8147862835,0.7973984149,1.1347290984,1.7892901476,1.0996038938,1.7447507624,1.649042461,1.2417478644,1.7240894158,1.5678196634,1.3148490231,1.3563475252,1.2863769188,2.5551102021,0.87058148,2.2445752375,1.0897411956,2.1083563917,2.097343782,0.8747740499,1.6786116627,0.8950334574,2.0514820194,1.3187155776,1.4917379778,1.0973600441,1.4240792613,1.8452232688,1.4874075185,1.3835078214,1.4538059841,1.5928415224,1.8321404712,1.5388680471,1.6829646622,1.6804166869,2.1141916174],"original":[1.4219204488,2.603466672,1.1815462232]},"pixel":{"bounds":[3.2493645836,3.2599901103],"center":[6.4994461325],"lists":[4.8227611422,2.2995947955,2.8888862548,2.6012638318,2.7415854184,2.55760419,2.3799823498,3.1910387256,3.9080862783,2.7217482152,3.1472535411,2.682780127,3.2668385098,3.7435998311,3.9436211132,4.8401658439,3.3379997819,3.2341649399,3.0082278235,1.2204711296,3.3639124586,3.3519035483,3.6812619108,3.114165081,1.9596526421,3.4862631306,3.4949081129,3.7741012357,2.7220659952,2.8217852149,3.6035878737,3.279777802,3.9912372942,3.5753244985,3.0985990963,3.2480001849,3.1683097752,2.7483999023,1.6845786884,2.6349811466,4.6684269707,1.9565827249,4.3111015485,3.4310297319,3.4572360972,3.2271627904,1.7875008018,2.9152322765,2.4714204693,3.8082967107,2.079250949,3.9720468823,3.2585709032,2.9909411167,3.7758644066,3.8087411283,2.6679882657,4.43571317,2.4419278727,4.4105294993,3.4440710265,2.8964736636,3.3003453891,4.3466442824],"original":[2.473918116,5.0046499552,2.5307318393]}}};
+const el = id => document.getElementById(id);
+const signed = (v,n=2) => (v>=0?"+":"−")+Math.abs(v).toFixed(n);
+function show(){
+  const pair=el("pair").value;
+  const data=records[pair+el("k").value];
+  const u=Number(el("mix").value)/100;
+  const blend=key=>data.parcel[key].map((a,i)=>a*(1-u)+u*data.pixel[key][i]);
+  const [b,n,d]=blend("original"), values=blend("lists"), [lo,hi]=blend("bounds");
+  const neg=values.filter(x=>x<0).length;
+  el("part").textContent=(u*100).toFixed(0)+"%";
+  el("mainValue").textContent=signed(d)+" pp";
+  el("gaps").textContent=signed(b)+" → "+signed(n)+" pp";
+  el("negative").textContent=neg+" of 64";
+  el("uniform").textContent=signed(Math.floor(lo*1000)/1000,3)+" to "+signed(Math.ceil(hi*1000)/1000,3);
+  const left=45,right=785,top=12,bottom=267,low=-1,high=pair==="hold"?3:5;
+  const x=i=>left+i*(right-left)/63, y=z=>bottom-(z-low)*(bottom-top)/(high-low);
+  let svg="";
+  function line(z,color,width,dash=""){
+    svg+='<line x1="'+left+'" x2="'+right+'" y1="'+y(z)+'" y2="'+y(z)+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+  }
+  function label(a,b,str){svg+='<text x="'+a+'" y="'+b+'" fill="#425c60" font-family="system-ui" font-size="16" text-anchor="middle">'+str+'</text>';}
+  for(let z=low;z<=high;z++){line(z,z===0?"#5b7476":"#d9e2e0",z===0?1.5:1);label(20,y(z)+5,z>0?"+"+z:z);}
+  line(d,"#215089",2.7);
+  line((lo+hi)/2,"#046954",2.7,"7 5");
+  values.forEach((z,i)=>{
+    svg+='<circle cx="'+x(i)+'" cy="'+y(z)+'" r="4.7" fill="'+(z<0?"#a2381e":"#112f35")+'" stroke="white" stroke-width="1.2"><title>List '+(i+1)+' · '+signed(z,4)+' pp</title></circle>';
+  });
+  [1,8,16,24,32,40,48,56,64].forEach(i=>label(x(i-1),bottom+24,i));
+  label((left+right)/2,314,"Candidate list number");
+  el("plot").innerHTML=svg;
+  el("caption").textContent="The 64 additional changes range from "+signed(Math.min(...values),3)+" to "+signed(Math.max(...values),3)+" pp. The vertical scale is fixed within each geographic pair.";
+  el("center").textContent="For comparison, always choosing the pixel closest to the center of each donor field gives a change of "+signed(blend("center")[0],3)+" pp.";
+}
+for(const id of ["mix","pair","k"])el(id).addEventListener("input",show);
+show();
+</script></html>

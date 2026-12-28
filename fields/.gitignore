@@ -1,0 +1,13 @@
+.local/
+__pycache__/
+*.pyc
+*.bin
+*.npy
+*.so
+*.json
+*.geojson
+*.zip
+logs/
+sources/
+inputs/
+raw/

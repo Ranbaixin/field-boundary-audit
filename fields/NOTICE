@@ -1,0 +1,25 @@
+Geographic boundaries and the choice of fields and pixels
+Ran Baixin, 2026, with OpenAI Codex (GPT-6).
+Codex assisted with study design, source review, derivation, coding,
+calculations, checking, analysis, visualization and writing.
+
+Original software is under Apache-2.0. Original text, figures and
+aggregate analysis are under CC BY 4.0. Upstream terms remain in force.
+
+Data credit
+Vivien Sainte Fare Garnot and Loic Landrieu (2021).
+PASTIS-R, Panoptic Segmentation of Radar and Optical Satellite image
+TIme Series. Zenodo v1. https://doi.org/10.5281/zenodo.5735646
+Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Contains modified Copernicus Sentinel data (2018).
+The source project credits CNES processing for THEIA with algorithms
+from its Scientific Expertise Centres, and land parcel annotations
+from IGN, the French mapping agency, through the French RPG.
+https://github.com/VSainteuf/pastis-benchmark
+See SOURCES.md for papers, modalities, transformations and limitations.
+
+The study filters the masks, compares geographic training libraries
+and computes aggregate error and sensitivity tables. No source imagery,
+original parcel IDs or coordinates are included. The source providers
+have not reviewed or endorsed these results.

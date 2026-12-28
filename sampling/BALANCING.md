@@ -1,0 +1,7 @@
+# Can one design minimize every convex penalty?
+
+This mathematical extension follows the original empirical analysis, block checks, parity counts and finite-program validation. The full-panel sign bounds imply that a one-sided score can often be attained by some dependent design. A stronger question is whether one admissible law simultaneously minimizes every convex function of the signed total.
+
+Let the field quotas still be fixed. Allow any prescribed per-pixel inclusion probabilities that sum to the field quotas. Investigate a support of two adjacent integer totals or, if some parity cut interferes, three consecutive totals. Compare parity deficits for adjacent thresholds. Seek a proof by a common b-matching graph with two residual edges. Give a counterexample or a general existence result for the opposite convex order. These are mathematical assertions about all possible designs, allowing knowledge of the paired scores, with no proposal to select real audit cases using outcome information.
+
+Recover the balancing law for the original equal-inclusion experiments and compare the resulting minimum variance and expected adverse magnitude with the independent design. Recheck it against all 3,130 small finite vertex tests. Validate the lower bound locally by a second finite optimization if tractable. Preserve negative and inconclusive cases. This extension adds no new observations or model fitting.

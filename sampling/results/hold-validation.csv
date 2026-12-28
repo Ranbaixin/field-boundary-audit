@@ -1,0 +1,13 @@
+split,sensor,scope,budget,exact_programs,strict_corrections,sum_basis_checks,max_basis_checks
+hold,optical,narrow,1,120,3,906,40
+hold,optical,narrow,4,120,0,1156,44
+hold,optical,narrow,8,120,0,1184,57
+hold,optical,broad,1,120,4,599,35
+hold,optical,broad,4,120,0,832,37
+hold,optical,broad,8,120,0,830,44
+hold,radar,narrow,1,120,2,2287,54
+hold,radar,narrow,4,120,0,2929,78
+hold,radar,narrow,8,120,0,2593,78
+hold,radar,broad,1,120,5,1972,49
+hold,radar,broad,4,120,0,2576,73
+hold,radar,broad,8,120,0,2617,81

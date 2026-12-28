@@ -1,0 +1,5 @@
+split,tile,patches,fragments,unique_ids,repeated_ids,cross_tile_ids,mixed,edge,usable_1,usable_2,eligible,per_fold
+main,t31tfj,623,37647,37173,474,0,0,12811,2707,248,12,1 3 3 2 3
+main,t32ulu,556,45103,44772,331,0,0,16453,5152,2261,150,24 40 32 37 17
+hold,t30uxv,531,30354,30253,101,0,0,14467,6498,1522,133,26 21 21 31 34
+hold,t31tfm,723,36430,36312,118,0,0,16157,7800,1361,112,27 14 24 21 26

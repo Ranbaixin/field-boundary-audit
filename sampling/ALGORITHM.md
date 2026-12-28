@@ -1,0 +1,5 @@
+# Algorithmic follow-up after both panels
+
+The event-mass implementation used greedy integer support cuts, with the integer probability constraints active in some small geographic units. A separate exact finite program confirmed the answers in all 2,880 local cases. This motivates a general complexity question. Can the grouped threshold calculation run in time bounded by the number of fields alone, counting exact arithmetic as one operation?
+
+Obtain an alternative search by deriving the lower envelopes of the raw score and the two parity costs field by field. Each is the lower envelope of a bounded number of affine functions, independent of pixel counts. Include the envelope selecting the cheaper parity. Sort their combined breakpoints, locate an adjacent feasible–infeasible pair and solve the on-interval linear inequalities. A wrong overall parity should require changing only one local choice. Verify against all aggregate certificates on both panels and the small finite examples. The objective is a provable algorithmic upper bound in the arithmetic model. Report bit-complexity limits separately. This follow-up uses no new sensor inputs or fitting.

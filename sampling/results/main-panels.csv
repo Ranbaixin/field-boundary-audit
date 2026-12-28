@@ -1,0 +1,5 @@
+split,sensor,scope,fields,pixels,min_size,max_size,local_errors,outside_errors,only_local_correct,only_outside_correct,common_error_min,common_error_observed,common_error_max,field_pp,area_pp,opposite
+main,optical,narrow,80,12594,24,819,4421,4019,1987,2389,1911,2032,2087,2.6840009375,-3.1919961887,1
+main,optical,broad,80,12594,24,819,4146,4081,781,846,2979,3300,3369,0.97274859534,-0.51611878672,1
+main,radar,narrow,80,12594,24,819,5402,5480,3311,3233,833,2169,3742,-1.0852938719,0.61934254407,1
+main,radar,broad,80,12594,24,819,5301,5296,3007,3012,1769,2289,2292,6.4568965714,-0.039701445133,1

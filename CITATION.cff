@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying technical report and include the source revision."
+type: software
+title: "Field boundaries and reference sampling in cross-region crop classification"
+version: 1.0.0
+date-released: 2026-12-28
+authors:
+  - family-names: Ran
+    given-names: Baixin
+repository-code: "https://github.com/Ranbaixin/field-boundary-audit"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "Field boundaries and reference sampling in cross-region crop classification"
+  authors:
+    - family-names: Ran
+      given-names: Baixin
+  doi: 10.5281/zenodo.25712057
+  year: 2026

@@ -1,0 +1,115 @@
+Isolated network, read-only research inputs, nice 18 CPU count 1
+2026-12-28T06:21:25+00:00
+Python 3.14.10
+2026-12-28T06:21:25+00:00
+main input 0288ee762134d0701d176b56f72c45e46b6200d6693f90f4c9f9ebf4028e32f9
+optical narrow verified elapsed 3.37
+optical broad verified elapsed 6.7
+radar narrow verified elapsed 17.79
+radar broad verified elapsed 23.03
+Verified main-panels 4 fb9d048f58f7
+Verified main-weights 64 a53addabb316
+Verified main-attribution 16 4af48cf68e03
+Verified main-moves 24 63568bd581d2
+Verified main-quotas 36 b94c3ed6ca8e
+Verified main-sampling 108 6996f9d07084
+Verified main-certificates 432 e834b1f5a7e0
+Verified overlap-example 3 4e788a25d294
+run.py user_s 23.166 system_s 0.01 peak_rss_KiB 24404
+2026-12-28T06:21:48+00:00
+main optical narrow elapsed 3.22
+main optical broad elapsed 4.76
+main radar narrow elapsed 18.03
+main radar broad elapsed 22.06
+Verified main-blocks 180 7572436b1bb3
+Verified main-parity 96 5817ed5aa9a3
+blocks.py user_s 22.186 system_s 0.02 peak_rss_KiB 23452
+2026-12-28T06:22:11+00:00
+main optical narrow 1 120 cases 2 strict cuts 0.25
+main optical narrow 4 120 cases 0 strict cuts 0.74
+main optical narrow 8 120 cases 0 strict cuts 1.66
+main optical broad 1 120 cases 4 strict cuts 1.87
+main optical broad 4 120 cases 0 strict cuts 2.25
+main optical broad 8 120 cases 0 strict cuts 2.91
+main radar narrow 1 120 cases 4 strict cuts 4.39
+main radar narrow 4 120 cases 0 strict cuts 8.98
+main radar narrow 8 120 cases 0 strict cuts 19.4
+main radar broad 1 120 cases 1 strict cuts 19.73
+main radar broad 4 120 cases 0 strict cuts 20.43
+main radar broad 8 120 cases 0 strict cuts 21.65
+Verified main-validation 12 c4a4eb56053f
+cross.py user_s 21.785 system_s 0.013 peak_rss_KiB 20564
+2026-12-28T06:22:32+00:00
+main checked 432 exact knot and cutting-plane limits
+Verified main-sweep 432 6b8c03a9d19a
+verify_sweep.py user_s 22.605 system_s 0.043 peak_rss_KiB 33432
+2026-12-28T06:22:55+00:00
+main optical narrow variance checks elapsed 3.03
+main optical broad variance checks elapsed 5.77
+main radar narrow variance checks elapsed 13.21
+main radar broad variance checks elapsed 16.24
+Verified main-balancing 108 809a44a11b13
+Verified main-variance-checks 24 378f5e6200c3
+verify_balancing.py user_s 16.391 system_s 0.027 peak_rss_KiB 20844
+2026-12-28T06:23:12+00:00
+hold input 3c036b22ea88d455f5c238c8c1264ac3b750c36e0726b6c9d43c150d38f2b504
+optical narrow verified elapsed 5.39
+optical broad verified elapsed 9.49
+radar narrow verified elapsed 19.67
+radar broad verified elapsed 31.1
+Verified hold-panels 4 014e638e8fd7
+Verified hold-weights 64 68d59502b4b5
+Verified hold-attribution 16 1fd72a994a24
+Verified hold-moves 24 c0b059c5cb46
+Verified hold-quotas 36 5b32a3a6c2de
+Verified hold-sampling 108 00372d759f37
+Verified hold-certificates 432 56d47f718b6c
+run.py user_s 31.235 system_s 0.023 peak_rss_KiB 24356
+2026-12-28T06:23:43+00:00
+hold optical narrow elapsed 5.86
+hold optical broad elapsed 10.08
+hold radar narrow elapsed 25.27
+hold radar broad elapsed 37.73
+Verified hold-blocks 180 5afd9c11f852
+Verified hold-parity 96 2b86889b125b
+blocks.py user_s 37.853 system_s 0.02 peak_rss_KiB 24124
+2026-12-28T06:24:21+00:00
+hold optical narrow 1 120 cases 3 strict cuts 0.45
+hold optical narrow 4 120 cases 0 strict cuts 1.45
+hold optical narrow 8 120 cases 0 strict cuts 3.7
+hold optical broad 1 120 cases 4 strict cuts 4.01
+hold optical broad 4 120 cases 0 strict cuts 4.63
+hold optical broad 8 120 cases 0 strict cuts 5.72
+hold radar narrow 1 120 cases 2 strict cuts 7.31
+hold radar narrow 4 120 cases 0 strict cuts 11.69
+hold radar narrow 8 120 cases 0 strict cuts 21.19
+hold radar broad 1 120 cases 5 strict cuts 22.33
+hold radar broad 4 120 cases 0 strict cuts 25.7
+hold radar broad 8 120 cases 0 strict cuts 33.63
+Verified hold-validation 12 83788004bd4a
+cross.py user_s 33.777 system_s 0.02 peak_rss_KiB 20656
+2026-12-28T06:24:55+00:00
+hold checked 432 exact knot and cutting-plane limits
+Verified hold-sweep 432 bbbe54bb9fd0
+verify_sweep.py user_s 28.57 system_s 0.02 peak_rss_KiB 34580
+2026-12-28T06:25:23+00:00
+hold optical narrow variance checks elapsed 4.43
+hold optical broad variance checks elapsed 8.41
+hold radar narrow variance checks elapsed 16.51
+hold radar broad variance checks elapsed 23.99
+Verified hold-balancing 108 8682f0018c1a
+Verified hold-variance-checks 24 172240556739
+verify_balancing.py user_s 24.127 system_s 0.023 peak_rss_KiB 20744
+2026-12-28T06:25:47+00:00
+sizes and quotas [(2, 1)] feasible vertices 1 tested 22 strict parity corrections 1
+sizes and quotas [(3, 1)] feasible vertices 1 tested 40 strict parity corrections 3
+sizes and quotas [(4, 2)] feasible vertices 3 tested 69 strict parity corrections 5
+sizes and quotas [(5, 2)] feasible vertices 22 tested 105 strict parity corrections 11
+sizes and quotas [(3, 1), (3, 2)] feasible vertices 6 tested 500 strict parity corrections 53
+sizes and quotas [(2, 1), (4, 2)] feasible vertices 12 tested 474 strict parity corrections 45
+sizes and quotas [(2, 1), (2, 1), (3, 2)] feasible vertices 48 tested 1920 strict parity corrections 245
+Additional convex minima with unequal inclusion probabilities 8550
+Tail and stop-loss checks passed 3130 parity essential 363
+tiny.py user_s 15.507 system_s 0.017 peak_rss_KiB 13960
+2026-12-28T06:26:03+00:00
+All numerical tables and synthetic verification passed.

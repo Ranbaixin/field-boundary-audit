@@ -1,0 +1,23 @@
+2026-12-28T06:13:53+00:00 nice 18 cpu {4}
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+version exit 0 elapsed 0.45 peak anonymous KiB 0
+'FieldAudit.favorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldAudit.dominate' depends on axioms: [propext, Quot.sound]
+'FieldAudit.oddCut' depends on axioms: [propext, Quot.sound]
+'FieldAudit.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldAudit.slackEdges' depends on axioms: [propext, Quot.sound]
+'FieldAudit.neutralSpread' depends on axioms: [propext, Quot.sound]
+'FieldAudit.align' depends on axioms: [propext, Quot.sound]
+Sampling exit 0 elapsed 3.61 peak anonymous KiB 88504
+verify-Sampling exit 0 elapsed 8.12 peak anonymous KiB 62560
+2026-12-28T06:36:21+00:00 nice 18 cpu {4}
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+version exit 0 elapsed 0.45 peak anonymous KiB 0
+'FieldAudit.deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldAudit.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldAudit.bothLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldAudit.residual' depends on axioms: [propext, Quot.sound]
+'FieldAudit.centeredHinge' depends on axioms: [propext, Quot.sound]
+'FieldAudit.leastHinge' depends on axioms: [propext, Quot.sound]
+Balance exit 0 elapsed 2.71 peak anonymous KiB 82472
+verify-Balance exit 0 elapsed 7.22 peak anonymous KiB 60696
